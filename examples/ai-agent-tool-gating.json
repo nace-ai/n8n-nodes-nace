@@ -63,7 +63,7 @@
       ],
       "parameters": {
         "operation": "evaluate",
-        "model": "drex-v2.0",
+        "model": "drex-latest",
         "stateFormat": "text",
         "stateText": "={{ $fromAI('proposedAction', 'The proposed action and relevant facts', 'string') }}",
         "questionsMode": "json",
