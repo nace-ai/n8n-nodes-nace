@@ -137,9 +137,9 @@ As an AI Agent tool, Route returns all results on one output. This lets the tool
 
 The model dropdown skips entries explicitly marked retired and identifies aliases. Nace loads `GET /v1/models`. Model loading uses at most one retry. OpenRouter lists only IDs starting with `nace-ai/`.
 
-The default model field is `drex-v2.0`. Use a `nace-ai/` ID for OpenRouter. To enter an ID absent from the dropdown, switch the field to an expression, such as `={{ 'drex-max' }}`. The list remains open to new models.
+The default model field is `drex-v2.0`, a retired ID that Drex answers with `drex-max-v1.2`; for text, select `drex-latest`, which points at the newest Drex model. Use a `nace-ai/` ID for OpenRouter. To enter an ID absent from the dropdown, switch the field to an expression, such as `={{ 'drex-max' }}`. The list remains open to new models.
 
-Images require a model whose ID contains `drex-max`. Enter input binary field names in **Input Binary Fields**, such as `front,back`.
+Images require a model whose ID contains `drex-max`, so `drex-latest` is refused for images even though it reads them; use `drex-max`, a retired ID that Drex answers with `drex-max-v1.2`. Enter input binary field names in **Input Binary Fields**, such as `front,back`.
 
 The node reads n8n binary data, including externally stored binary data. It sends data URLs in the configured order. Refer to them as **Image 1**, **Image 2**, and so on. Reversing the field names reverses image numbering.
 
@@ -151,7 +151,7 @@ Images on other models are refused before an API request. AI Agent tool calls ca
 
 | Model or limit | Nace | OpenRouter |
 | --- | --- | --- |
-| Text model | `drex-v2.0` | `nace-ai/drex-v2.0` |
+| Text model | `drex-latest` | `nace-ai/drex-v2.0` |
 | Image model | `drex-max` family | `nace-ai/drex-max` family |
 | Questions per request | 1–512 on every model | 1–512 on every model |
 | Images per request | **8 maximum** | **4 maximum**, served through DeepInfra |
