@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.1
+
+- The README adds a Benchmark section, measured inside n8n 3.6.8 over 1,880 items, with a link to the gist that reproduces it.
+- The README and example workflows use `drex-latest` instead of retired Drex model ids.
+- No code changes; the client version in `User-Agent` and `X-Nace-Client` is now 0.2.1.
+
 ## 0.2.0
 
 - Add the **Nace Document Intelligence** node (type `@nace-ai/n8n-nodes-nace.naceDocumentIntelligence`) with Document Parse, Document Extract, and Workspace Search operations. It uses the same Nace API credential; the OpenRouter backend is refused for document operations.
