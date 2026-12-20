@@ -22,6 +22,7 @@
   <a href="#install">Install</a> ·
   <a href="#credentials">Credentials</a> ·
   <a href="#operations">Operations</a> ·
+  <a href="#benchmark">Benchmark</a> ·
   <a href="#example-workflows">Examples</a> ·
   <a href="#limits">Limits</a> ·
   <a href="#errors">Errors</a>
@@ -34,6 +35,24 @@
 - **Calibrated probabilities.** Read the full answer distribution alongside each decision.
 - **Route with Unsure.** Send low-confidence decisions and continued errors to a dedicated output.
 - **Image decisions on Drex Max.** Ask typed questions about images from your workflow.
+
+## Benchmark
+
+Measured on 20 Dec 2026 inside n8n 3.6.8, with every node on its defaults, over 1,880 items from four public datasets: banking77, CLINC150 with out-of-scope questions, Enron-Spam and Bitext customer support.
+
+| Node and model | Correct | Median time per item | Cost per 1,000 items |
+| --- | --- | --- | --- |
+| Drex by Nace, Route (`drex-latest`) | 96.1% | 308 ms | $0.014 |
+| Text Classifier, Gemini 3.8 Flash | 95.8% | 2.8 s | $2.42 |
+| TypeSafe AI, Route (Jev 1.14) | 93.3% | 114 ms | $0.027 |
+| AI Agent with Structured Output Parser, gpt-4o-mini | 90.6% | 1.0 s | $0.089 |
+| Basic LLM Chain with Structured Output Parser, gpt-4o-mini | 90.2% | 0.9 s | $0.105 |
+| Text Classifier, gpt-4.1-mini | 88.0% | 1.5 s | $0.85 |
+| Text Classifier, gpt-4o-mini | 81.3% | 1.6 s | $0.32 |
+
+Results differ by dataset. Drex scored highest on banking77 and Bitext. Gemini and Jev scored higher on CLINC150, and five setups did on Enron-Spam. Drex returned the same label and probabilities on every rerun item. Latency was measured from one machine; cost is tokens times list price.
+
+The workflows, data, every answer and the raw n8n executions are in [this gist](https://gist.github.com/chichengmessi/414555d6731d14536f6d983d6689467d), with the steps to re-score or rerun it.
 
 ## Install
 
